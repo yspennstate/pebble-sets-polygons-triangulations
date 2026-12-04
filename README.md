@@ -3,6 +3,8 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
+Zenodo: https://doi.org/10.5281/zenodo.24810199
+
 Paper: `main.tex`, `main.pdf`. Scripts: `code/`.
 
 A pebble set in a convex n-gon is a set of n-2 interior points such that the interior of every triangle spanned by
