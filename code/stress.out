@@ -1,0 +1,5 @@
+hexagon concurrent, non-symmetric | strata 73 | open-triangle covers by size {4: 12, 7: 64} | half-weight {4: 30}
+heptagon = it + (3,-2) | strata 163 | open-triangle covers by size {5: 32} | half-weight {5: 90}
+heptagon = it + (1/5,13/5) | strata 163 | open-triangle covers by size {5: 30} | half-weight {5: 87}
+octagon = it + both | strata 315 | open-triangle covers by size {6: 72} | half-weight {6: 248}
+hexagon (i,i^2) mirrored | strata 79 | open-triangle covers by size {4: 13} | half-weight {4: 31}

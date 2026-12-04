@@ -1,0 +1,7 @@
+pentagon (i,i^2) | dissections 10 | direct half-weight count 10
+hexagon (i,i^2) | dissections 31 | direct half-weight count 31
+hexagon concurrent | dissections 30 | direct half-weight count 30
+heptagon (i,i^2) | dissections 93 | direct half-weight count 93
+heptagon concurrent+(3,-2) | dissections 90 | direct half-weight count 90
+heptagon concurrent+(1/5,13/5) | dissections 87 | direct half-weight count 87
+octagon concurrent+2 | dissections 248 | direct half-weight count 248

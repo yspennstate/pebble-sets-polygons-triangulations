@@ -1,0 +1,5 @@
+pentagon (i,i^2) strata 31 strata in no open triangle 0 covers by size {3: 5, 5: 32}
+hexagon (i,i^2) nonconcurrent strata 79 strata in no open triangle 0 covers by size {4: 13}
+hexagon concurrent strata 73 strata in no open triangle 0 covers by size {4: 12, 7: 64}
+quadrilateral strata 9 strata in no open triangle 1 covers by size {2: 2, 3: 4, 4: 1}
+heptagon (i,i^2) strata 169 strata in no open triangle 0 covers by size {5: 34}

@@ -1,0 +1,6 @@
+pentagon (i,i^2) | chambers 11 support sizes [3, 5] | support-3 chambers 10 distinct True | triangulations 5 | pebble sets 5
+hexagon (i,i^2) | chambers 25 support sizes [3, 5] | support-3 chambers 19 distinct True | triangulations 13 | pebble sets 13
+hexagon concurrent | chambers 24 support sizes [3, 5] | support-3 chambers 18 distinct True | triangulations 12 | pebble sets 12
+heptagon (i,i^2) | chambers 50 support sizes [3, 5, 7] | support-3 chambers 31 distinct True | triangulations 34 | pebble sets 34
+heptagon concurrent+(3,-2) | chambers 49 support sizes [3, 5, 7] | support-3 chambers 30 distinct True | triangulations 32 | pebble sets 32
+octagon concurrent+2 | chambers 90 support sizes [3, 5, 7] | support-3 chambers 42 distinct True | triangulations 72 | pebble sets 72

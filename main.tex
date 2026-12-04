@@ -1,0 +1,378 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Pebble sets in convex polygons]{Pebble sets in convex polygons: triangulations, extra points and multiple covers}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{52C45, 52A10, 05A15}
+\keywords{pebble set, convex polygon, chamber, triangulation, edge support}
+
+\begin{abstract}
+A pebble set in a convex $n$-gon is a set of $n-2$ interior points such that the interior of every triangle spanned by
+three vertices contains exactly one of them. Iga and Maddox characterized the chambers that can hold such a point and
+closed with several questions. We show that pebble sets correspond to the triangulations of a dual $n$-gon that use
+only triangles supporting a chamber, with core points corresponding to interior triangles; this gives a product formula
+for pebble sets with prescribed core points. For the variants they proposed, we show that a polygon with at least seven
+vertices forces exactly $n-2$ points even when more are allowed, that boundary weight one half leads to dissections into
+triangles and marked quadrilaterals while every other weight leaves only pebble sets when $n\ge5$, and that minimal double covers
+need not split into two pebble sets.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $P$ be a convex polygon with vertices $v_0,\dots,v_{n-1}$ in counterclockwise order, $n\ge3$, and edges
+$e_i=v_iv_{i+1}$, indices modulo $n$. A \emph{pebble set} is a set of $n-2$ points in the interior of $P$ such that the
+interior of every triangle with vertices among the $v_i$ contains exactly one of them. The existence of such sets is
+Problem~10936 of the American Mathematical Monthly, proposed by Luk\'acs and Andr\'as~\cite{AMM}, and the name is from
+De Loera, Peterson and Su~\cite{DLPS}, who introduced pebble sets of polytopes in their proof of a polytopal Sperner
+lemma. Iga and Maddox~\cite{IM} studied the structure of all pebble sets of a given polygon.
+
+Iga and Maddox draw all diagonals of $P$ and call the open cells \emph{chambers}. No point of a pebble set lies on a
+diagonal~\cite[Proposition~1]{IM}, so moving a point inside its chamber gives another pebble set, and they count pebble
+sets up to this equivalence. For a chamber $C$ and a vertex $v_k$ there is a unique edge $e_j$ with $C$ inside the
+triangle $e_jv_k$~\cite[Proposition~7]{IM}, and the \emph{edge support} $ES(C)$ is the set of these edges over all
+$k$~\cite[Definition~4]{IM}. They proved that a chamber holds a point of some pebble set if and only if
+$|ES(C)|=3$~\cite[Theorem~17 and Corollary~22]{IM}; they constructed the $n2^{n-5}$ \emph{peripheral} pebble sets,
+whose points lie in the ears~\cite[Corollary~6]{IM}, and counted the pebble sets with exactly one point in the
+\emph{core}, the complement of the ears~\cite[Corollary~24]{IM}. They then asked for ``the corresponding description for two core points,
+or more generally'', and proposed variants: allowing more than $n-2$ points, counting points on the boundary of a
+triangle with weight one or one half, and requiring $k$ points in every triangle~\cite[Section~6]{IM}.
+
+\subsection*{Results}
+
+Let $D$ be a convex $n$-gon with vertices labelled $0,\dots,n-1$ in the same cyclic order; vertex $i$ of $D$ stands for
+the edge $e_i$ of $P$. A triangle $\{a,b,c\}$ of $D$ is \emph{available} if it is the edge support of a chamber of $P$.
+
+\begin{theorem}\label{thm:bij}
+Pebble sets of $P$, up to moving points within chambers, are in bijection with the triangulations of $D$ all of whose
+triangles are available. The point corresponding to a triangle $T$ lies in the unique chamber with edge support $T$. It
+lies in the core of $P$ exactly when $T$ has no side on the boundary of $D$, and every triangle of $D$ with a side on
+the boundary is available.
+\end{theorem}
+
+In words: each point of a pebble set sees the polygon through three edges, and the three edges of different points
+never interleave, so they fit together like the triangles of a triangulation. Theorem~\ref{thm:bij} answers the question
+of Iga and Maddox through a product formula (Corollary~\ref{cor:prescribed}):
+for any prescribed set of core chambers, the number of pebble sets whose core points are exactly in those chambers is
+zero or a product of powers of $2$ and at most one binomial coefficient per face of the prescribed dissection. Weighting
+core triangles by $z$ gives a recurrence for the distribution of pebble sets by the number of core points.
+
+\begin{theorem}\label{thm:extra}
+Let $S$ be a finite set of points in the interior of $P$ such that the interior of
+every vertex triangle contains exactly one point of $S$. Then every diagonal of $P$ contains the same number $r\ge0$ of
+points of $S$ in its relative interior, and $|S|=n-2+(n-3)r$. If $n\ge7$ then $r=0$, so $S$ is a pebble set. For
+$n\le6$ the possible sizes are: $1$ for $n=3$; $2,3,4,5$ for $n=4$; $3$ and $5$ for $n=5$; $4$ for $n=6$, together with
+$7$ exactly when the three long diagonals of the hexagon are concurrent.
+\end{theorem}
+
+\begin{theorem}\label{thm:weight}
+Count a point of $S$ with weight $1$ in a vertex triangle if it lies in the interior and with weight $t\in(0,1]$ if it
+lies in the relative interior of a side, and require total weight $1$ in every vertex triangle.
+\begin{enumerate}
+\item[(i)] If $t\ne1/2$ and $n\ge5$, then $S$ is a pebble set.
+\item[(ii)] If $t=1/2$, then $|S|=n-2$; every diagonal contains zero or two points of $S$, two such diagonals neither
+cross nor share an endpoint, and the two points of an occupied diagonal $v_iv_j$ lie on its first and last open
+segments between consecutive crossings. Up to motion within strata, these configurations are in bijection with the
+dissections of $D$ into available triangles and quadrilaterals $\{i-1,i,j-1,j\}$, one for each occupied diagonal
+$v_iv_j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:multiple}
+Require $k$ points, counted with multiplicity, in the interior of every vertex triangle, with $k(n-2)$ points in all.
+\begin{enumerate}
+\item[(i)] In a pentagon every solution is, as a vector of chamber multiplicities, a unique nonnegative integer
+combination of the five pebble sets and one further configuration of demand $2$; the number of solutions is
+$\sum_{0\le c\le k/2}\binom{k-2c+4}{4}$.
+\item[(ii)] For every $n\ge5$ and every convex $n$-gon obtained from a pentagon by repeatedly cutting a corner close to
+the vertex, there is a solution with $k=2$ that is not the union of two pebble sets.
+\end{enumerate}
+\end{theorem}
+
+Sections~\ref{sec:bij} and~\ref{sec:prescribed} prove Theorem~\ref{thm:bij} and the product formula,
+Sections~\ref{sec:extra}, \ref{sec:weight} and~\ref{sec:multiple} prove the other three theorems, and
+Section~\ref{sec:checks} reports independent computations. The finite cases $n=5,6$ of Theorem~\ref{thm:extra} rest on
+an exhaustive computation.
+
+\section{Chambers and the triangulation bijection}\label{sec:bij}
+
+Throughout, a \emph{vertex triangle} is a triangle with vertices among the $v_i$, and a \emph{chamber} is a connected
+component of the complement in the interior of $P$ of all diagonals. For a point $x$ in a chamber and a vertex $v_i$, the
+ray from $v_i$ through $x$ leaves $P$ through the interior of a unique edge $e_{\mu(i)}$; this is~\cite[Proposition~7]{IM},
+and $ES(x)=\{e_{\mu(i)}\}$ is the edge support of the chamber of $x$.
+
+\begin{lemma}\label{lem:exits}
+A chamber is determined by its exit map $\mu$, and if $|ES(C)|=3$ then a vertex triangle contains $C$ if and only if it
+has one vertex in each of the three blocks into which the edges of $ES(C)$ cut the vertices of $P$.
+\end{lemma}
+
+\begin{proof}
+The fan triangulation from $v_i$ places $x$ in the triangle $v_ie_{\mu(i)}$, and the exits at both endpoints of a
+diagonal fix the side of that diagonal containing $x$, so $\mu$ determines the chamber. Now mark on the circle of
+directions around $x$ the directions to the vertices in black and their antipodes in white. Black directions occur in
+the cyclic order of the vertices, and the white directions between the directions to $v_j$ and $v_{j+1}$ are exactly those
+of the rays that exit through $e_j$. If $|ES(C)|=3$ the colours form six alternating nonempty runs, and the antipodal map,
+which preserves cyclic order and exchanges colours, shifts them by three. Three directions span a triangle containing $x$
+in its interior exactly when they alternate with their antipodes, that is, exactly when one is taken from each black run.
+The black runs are the three blocks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bij}]
+Let $S$ be a pebble set. Each point of $S$ lies in a chamber with $|ES|=3$~\cite[Theorem~17]{IM}, so it determines a
+triangle of $D$. We show that the triangles of two points of $S$ have disjoint interiors. Two triangles of $D$ with
+overlapping interiors admit a choice of one original vertex in each of three gaps between consecutive vertices of $D$
+such that the three resulting arcs each contain a vertex of both triangles: if the triangles have disjoint vertex sets,
+their six vertices do not read $SSSTTT$ up to rotation, and three cuts give three mixed arcs; if they share one vertex,
+the cuts isolate the shared vertex and pair the other four; if they share two, their third vertices lie on the same side
+of the common side. By Lemma~\ref{lem:exits} the vertex triangle so chosen contains both points, which is impossible.
+Hence the $n-2$ triangles have disjoint interiors in an $n$-gon, so they form a triangulation of $D$. The triangles are
+available by definition, and distinct points give distinct triangles.
+
+Conversely, let $\mathcal T$ be a triangulation of $D$ by available triangles, and choose a point in the chamber
+supporting each triangle; the chamber is unique by Lemma~\ref{lem:exits}. If a vertex triangle contained two of these
+points, its vertices would give cuts as above, and the two triangles of $D$ would overlap. So every vertex triangle
+contains at most one of the $n-2$ points. Extending a given vertex triangle to a triangulation of $P$, whose $n-2$ open
+triangles are disjoint and avoid all diagonals, shows that it contains exactly one. The two maps are inverse.
+
+If $T=\{i-1,i,c\}$ has a side on the boundary of $D$, choose a point $x$ close to $v_i$ on a ray from $v_i$ into the
+interior of $e_c$. A vertex triangle containing $x$ must have $v_i$ as a vertex, and then contains $x$ exactly when its
+other two vertices lie on different sides of the ray; the exits of $x$ are $e_c$ from $v_i$ and $e_{i-1}$ or $e_i$ from
+the other vertices, so $ES(x)=T$ and $T$ is available, with its chamber in the ear at $v_i$. Conversely a chamber in an
+ear at $v_i$ has $e_{i-1}$ and $e_i$ in its support, since the ear triangle $v_{i-1}v_iv_{i+1}$ must take one vertex
+from each block. So the core points are the triangles with no boundary side.
+\end{proof}
+
+\section{Prescribed core points}\label{sec:prescribed}
+
+\begin{corollary}\label{cor:prescribed}
+Let $\mathcal C$ be a set of core chambers of $P$ with $|ES(C)|=3$ for each $C\in\mathcal C$, whose edge supports
+$T_C$ have pairwise disjoint interiors in $D$. The sides of the $T_C$ dissect $D$; for each remaining face $R$ let $m$
+be its number of vertices and $g$ the number of its sides that are diagonals of $D$. The number of pebble sets whose
+core points lie exactly in the chambers of $\mathcal C$ is the product over the faces $R$ of
+\[
+2^{m-3}\ \text{ if } g=1,\qquad \binom{m-2}{s}\ \text{ if } g=2,\qquad 0\ \text{ if } g\ge3,
+\]
+where for $g=2$, $s$ is the number of boundary edges of $D$ on one of the two boundary paths of $R$ between its two
+diagonal sides. If $\mathcal C$ is empty the count is $n2^{n-5}$ for $n\ge4$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:bij} we count triangulations of each face $R$ in which every triangle has a side on the boundary of
+$D$; such triangles are all available. A face has $m-2$ triangles and $m-g$ boundary sides, so $g\ge3$ gives none.
+If $g=1$, the triangle on the diagonal side uses one of its two neighbouring boundary sides, and the rest is a face with
+$m-1$ vertices and one diagonal side; this gives $2^{m-3}$. If $g=2$, every triangle uses exactly one boundary side, and
+starting from one diagonal side each step advances along one of the two boundary paths, of lengths $s$ and $m-2-s$; this
+gives $\binom{m-2}{s}$. For $\mathcal C$ empty the triangulations of $D$ with no internal triangle number
+$n2^{n-5}$, in agreement with~\cite[Corollary~6]{IM}.
+\end{proof}
+
+With two prescribed core triangles there is at most one face with $g=2$, since the faces of a dissection by diagonals
+form a tree under adjacency. Giving a core triangle weight $z$ and a boundary triangle weight $1$, and writing
+$H_{ij}=\sum_{i<h<j}w_{ihj}H_{ih}H_{hj}$ with $H_{i,i+1}=1$ and $w=0$ for unavailable triangles, the coefficient of $z^c$
+in $H_{0,n-1}$ is the number of pebble sets with exactly $c$ core points. For example the octagon with vertices
+$(i,i^2)$, $0\le i\le7$, has $64+24z+z^2$ (computed by the script \texttt{core\_counts.py} of the repository).
+
+\section{Extra points}\label{sec:extra}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extra}]
+Let $r_d$ be the number of points of $S$ in the relative interior of a diagonal $d$. A point of $P$ off the diagonals of a
+triangulation $\mathcal T$ lies in the interior of exactly one of its triangles, and a point on one of them lies in
+none. Summing the conditions over the $n-2$ triangles of a triangulation $\mathcal T$ counts each
+point once, except the points on the diagonals of $\mathcal T$, which are counted zero times; so
+$|S|=n-2+\sum_{d\in\mathcal T}r_d$. If two diagonals $d,d'$ cross, triangulate the quadrilateral of their endpoints
+by $d$ and by $d'$ inside a common triangulation; comparing gives $r_d=r_{d'}$. The crossing graph of the diagonals is
+connected for $n\ge4$, so $r_d=r$ for all $d$, and $|S|=n-2+(n-3)r$.
+
+The points of $S$ inside a subpolygon $Q$ spanned by some of the vertices satisfy the same conditions in $Q$, and the
+diagonals of $Q$ are diagonals of $P$; so $r>0$ for $P$ gives $r>0$ for every subpolygon. For $n=4$, a point off the
+diagonals lies in exactly two of the four triangles, a point on one diagonal in one, and the crossing of the diagonals in
+none; solving the four conditions gives the listed sizes, the crossing being optional. For $n=5$ and $n=6$ the conditions were
+solved exhaustively over the strata of the arrangement of diagonals (Section~\ref{sec:checks}); the arrangement of a
+convex pentagon is combinatorially unique, and that of a hexagon is determined, up to relabelling and reflection, by whether its three long diagonals are
+concurrent, since the order of crossings along a diagonal is forced by the boundary order except for the three long
+diagonals. The result is: sizes $3,5$ for $n=5$; only $4$ for a hexagon whose long diagonals are not concurrent; and $4,7$
+when they are. Now let $n\ge7$ and consider the hexagons on $v_0,\dots,v_5$ and on $v_0,\dots,v_4,v_6$. Their first two
+long diagonals $v_0v_3$ and $v_1v_4$ are the same and meet at a point $X$. If both hexagons were concurrent, $X$ would lie
+on $v_2v_5$ and on $v_2v_6$, so $v_2,v_5,v_6$ would be collinear. Hence one of them is not concurrent, $r=0$ there, and so
+$r=0$ for $P$. Peripheral pebble sets~\cite{IM} show that size $n-2$ occurs.
+\end{proof}
+
+\section{Boundary weights}\label{sec:weight}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weight}]
+Summing over a triangulation, a point on one of its diagonals contributes $2t$ (it is on a side of the two triangles
+adjacent to that diagonal) and every other point $1$, so $n-2=|S|+(2t-1)\sum_{d\in\mathcal T}r_d$. Let $t\ne1/2$. The flip argument of Section~\ref{sec:extra} makes $r_d=r$
+constant; suppose $r>0$. An ear triangle has one diagonal side,
+and its condition gives $tr\le1$ with an integer interior count, so $tr=1$. For $n\ge5$ some vertex triangle has two
+diagonal sides and receives at least $2tr=2$ from them, a contradiction. So $r=0$ and $S$ is a pebble set.
+
+Let $t=1/2$. Then $|S|=n-2$. Put $r_e=0$ for the sides of $P$. The condition for a triangle $ijk$ shows that
+$r_{ij}+r_{jk}+r_{ki}$ is even; fixing the vertex $0$, this gives $r_{ij}\equiv r_{0i}+r_{0j}\pmod 2$, and the sides of
+$P$ force all $r_{0i}$ even, so every $r_d$ is even. A triangle with two occupied sides would receive weight at least two,
+so occupied diagonals share no endpoint, and each carries exactly two points. If a diagonal $c$ crosses an occupied
+diagonal $d$ at $x$, each half of $c$ lies in the triangle on $d$ and the corresponding endpoint of $c$, which already
+has weight one from $d$; so $c$ is empty, and by the same argument with the roles exchanged the two points of $d$ are
+separated by every crossing. Hence they lie on the first and last open segments of $d$, no point lies at a crossing, and
+the occupied diagonals form a noncrossing matching.
+
+Move the two points of an occupied diagonal $v_iv_j$ slightly off it, to opposite sides. A vertex triangle with side
+$v_iv_j$ then receives exactly one of them, and no other triangle changes. Doing this for every occupied diagonal gives a
+pebble set, hence by Theorem~\ref{thm:bij} a triangulation of $D$. A point near the end of $v_iv_j$ at $v_i$ has exits
+$e_{i-1},e_i$ from the vertices other than $v_i$ and exits $e_{j-1}$ or $e_j$ from $v_i$, according to the side chosen;
+with the two choices for both points one obtains the two triangulations of the quadrilateral $\{i-1,i,j-1,j\}$ of $D$.
+Erasing its diagonal gives the dissection, and reversing the steps gives the inverse map.
+\end{proof}
+
+\section{Multiple covers}\label{sec:multiple}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiple}]
+At the minimum total $k(n-2)$ no point lies on a diagonal, by the triangulation count. In a pentagon the five diagonals
+cut eleven chambers: five lying in one ear only, five in two consecutive ears, and a central one in no ear. Write $s_i$,
+$b_i$ and $c$ for their multiplicities, $b_i$ for the chamber in the ears at $v_i$ and $v_{i+1}$. The conditions are
+$s_i+b_{i-1}+b_i=k$ for the ears and $\sum_i(s_i+b_i)+c=3k$; the other five triangles are complements of two ears in a
+triangulation. Hence $c=\sum_ib_i-2k$ and $\sum_is_i=k-2c$. Removing an edge of the five-cycle of ears leaves a path whose
+four edge multiplicities sum to at most $2k$, so $b_i\ge c$ for all $i$. Subtract $c$ copies of the configuration with all
+$b_i=1$, $c=1$ and $s_i=0$, which has demand $2$. What remains has $c=0$ and demand $k'=k-2c$, and equals
+$\sum_is_iG_i$, where $G_i$ is the pebble set with one point in the single-ear chamber at $v_i$ and one in each
+double-ear chamber of the unique perfect matching of the path on the other four ears; the $b_i$ are then forced, since a
+difference of two solutions would alternate in sign around a five-cycle. Every choice of $c$ and $s_0,\dots,s_4$ with
+$2c+\sum s_i=k$ occurs, which gives the count. The configuration of demand $2$ uses the central chamber, which no pebble
+set uses, so it is not a union of two pebble sets.
+
+For (ii), cut a corner $v$ of a polygon carrying such a configuration by two new vertices very close to $v$. Triangles
+with at most one new vertex keep their incidences with the old points, and triangles using both new vertices contain none
+of them; add two points just inside the new edge, which lie exactly in the triangles containing that edge. The conditions
+hold with $k=2$. If the result were a union of two pebble sets, deleting either new vertex and the two new points, which
+lie outside the remaining polygon, would split the old configuration in the same way.
+\end{proof}
+
+\section{Computations}\label{sec:checks}
+
+The following computations use exact rational arithmetic. For each polygon below we listed the strata of the arrangement
+of diagonals (chambers, open segments between crossings, crossings) by sampling every crossing, the midpoint of every
+segment between consecutive crossings, and one point in every angular sector around every crossing and vertex; strata
+were identified by sign vectors, and the list was the same at two sampling distances. We then counted exactly the
+configurations of Theorems~\ref{thm:extra} and~\ref{thm:weight} by an exact-cover search, and the triangulations and
+dissections of $D$ by interval recurrences.
+
+\begin{center}
+\small\begin{tabular}{lccccc}
+\toprule
+polygon & strata & Thm~\ref{thm:extra} & pebble sets & triang.\ of $D$ & $t=1/2$ / dissect.\\
+\midrule
+pentagon $(i,i^2)$ & $31$ & $5z^3+32z^5$ & $5$ & $5$ & $10$ / $10$\\
+hexagon $(i,i^2)$ & $79$ & $13z^4$ & $13$ & $13$ & $31$ / $31$\\
+concurrent hexagon & $73$ & $12z^4+64z^7$ & $12$ & $12$ & $30$ / $30$\\
+heptagon $(i,i^2)$ & $169$ & $34z^5$ & $34$ & $34$ & $93$ / $93$\\
+concurrent heptagon & $163$ & $32z^5$ & $32$ & $32$ & $90$ / $90$\\
+concurrent octagon & $315$ & $72z^6$ & $72$ & $72$ & $248$ / $248$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the concurrent hexagon is $(2,0),(1,2),(-1,2),(-2,0),(-1,-2),(1,-2)$; a second concurrent hexagon
+$(3,0),(1,2),(-1,3),(-3,0),(-2,-4),(1,-3)$ gives the same sizes; the concurrent heptagon adds $(3,-2)$ to it, and the
+octagon adds $(3,-2)$ and $(1/5,13/5)$. For the pentagon $(i,i^2)$ the number of solutions of Theorem~\ref{thm:multiple}
+is $5,16,40,86,166,296,496$ for $k=1,\dots,7$, as the formula gives. Among the minimal double covers, $1$ of $16$ in the
+pentagon, $27$ of $115$ in the hexagon $(i,i^2)$, $27$ of $102$ in the concurrent hexagon and $423$ of $971$ in the
+heptagon $(i,i^2)$ are not unions of two pebble sets.
+
+
+\section*{Code and data availability}
+No proof except the finite cases $n=5,6$ of Theorem~\ref{thm:extra} depends on a computation. The repository
+\url{https://github.com/yspennstate/pebble-sets-polygons-triangulations} holds the source of this paper and the Python scripts of
+Section~\ref{sec:checks} (standard library only, exact rational arithmetic) with their outputs: the strata enumeration and
+exact-cover counts, the boundary-weight counts, the triangulation and dissection counts of $D$, the pentagon counts for
+$k\le7$ and the double-cover splitting test. The Math Brain record of the work is described in~\cite{MathBrainPaper}
+and~\cite{MathBrainRepo}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 24 November 2026 Codex agents
+(OpenAI, model gpt-6.2-astra), given the questions of~\cite[Section~6]{IM} in a written brief among other problems,
+proposed the triangulation correspondence of Theorem~\ref{thm:bij}, the product formula, the classification of
+Theorem~\ref{thm:extra}, the boundary-weight results of Theorem~\ref{thm:weight} and the pentagon decomposition of
+Theorem~\ref{thm:multiple}, with their own enumeration scripts. Their output was treated as a draft. In December 2026
+Claude Opus~5.5 agents (Anthropic), working in Claude Code, read each step against~\cite{IM}, wrote the proofs out,
+wrote independent scripts for every computation of Section~\ref{sec:checks}, searched the literature citing~\cite{IM},
+and wrote the paper; a separate Claude agent then refereed it. The characterization of viable chambers, the peripheral
+pebble sets and the one-core count are due to Iga and Maddox~\cite{IM}; the triangulation correspondence and the results on
+their questions in Section~6 are new. The author chose the line of problems and directed the work, and is responsible
+for every mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}
+\begin{center}
+\begin{tabular}{p{0.2\linewidth}p{0.72\linewidth}}
+\toprule
+$P$, $v_i$, $e_i$, $n$ & the polygon, its vertices, its edges $e_i=v_iv_{i+1}$, the number of vertices\\
+$D$ & the dual $n$-gon; its vertex $i$ stands for the edge $e_i$\\
+$C$, $ES(C)$ & a chamber, its edge support\\
+$\mu(i)$ & index of the edge through which the ray from $v_i$ through a point leaves $P$\\
+$S$, $r_d$, $r$ & a set of points, the number of them on a diagonal $d$, the common value\\
+$\mathcal T$ & a triangulation of $P$\\
+$t$ & weight of a point on the side of a vertex triangle\\
+$k$ & number of points required in every vertex triangle\\
+$s_i$, $b_i$, $c$ & multiplicities of the single-ear, double-ear and central chambers of a pentagon\\
+$G_i$ & the pebble set of a pentagon with a point in the single-ear chamber at $v_i$\\
+$m$, $g$, $s$ & vertices of a face of a dissection of $D$, its diagonal sides, a boundary path length\\
+$H_{ij}$, $w_{ihj}$, $z$ & the interval recurrence, its triangle weights, the marker of a core triangle\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AMM} A.~Luk\'acs and S.~Andr\'as, \emph{Problem 10936}, Amer. Math. Monthly \textbf{109} (2002), 392.
+
+\bibitem{DLPS} J.~A.~De Loera, E.~Peterson and F.~E.~Su, \emph{A polytopal generalization of Sperner's lemma}, J.
+Combin. Theory Ser. A \textbf{100} (2002), 1--26, \url{https://doi.org/10.1006/jcta.2002.3274}.
+\bibitem{IM} K.~Iga and R.~B.~Maddox, \emph{Pebble sets in convex polygons}, Discrete Comput. Geom. \textbf{38} (2007),
+680--700, \url{https://doi.org/10.1007/s00454-007-9030-1}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
